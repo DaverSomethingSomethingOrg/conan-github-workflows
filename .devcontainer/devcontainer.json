@@ -10,6 +10,7 @@
 // feature support is for ubuntu/debian (uses apt-get, etc) apparently...
 /*
   "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/devcontainers/features/common-utils:1": {},
     "ghcr.io/devcontainers-contrib/features/mkdocs:2": {
       "plugins": ""
