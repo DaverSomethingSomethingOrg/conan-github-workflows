@@ -1,7 +1,7 @@
 ######################################################################
 # conan-toolchain.yml
 #
-# Copyright © 2025 David L. Armstrong
+# Copyright © 2025-2026 David L. Armstrong
 #
 # This workflow will process a single "toolchain" conanfile.py build.
 # Special provisions are made for delivering multiple packages at once.
@@ -42,6 +42,8 @@ on:
       container_image:
         type: string
         default: "nexus.homelab/conan-build-almalinux:aarch64-latest"
+      container_options:
+        type: string
       conan_profile:
         type: string
         default:
@@ -70,6 +72,7 @@ jobs:
     runs-on: ${{ inputs.runner_selection }}
     container:
       image: ${{ inputs.container_image }}
+      options: ${{ inputs.container_options }}
 #      volumes:
 #        - ${{ inputs.conan_home_host_path }}:/CONAN_HOME_HOST_PATH
       credentials:
