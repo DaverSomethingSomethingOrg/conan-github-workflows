@@ -1,7 +1,7 @@
 ######################################################################
 # docker-singlePlatform.yml
 #
-# Copyright © 2025 David L. Armstrong
+# Copyright © 2025-2026 David L. Armstrong
 #
 # This workflow will process a single Docker container build
 # Special provisions are made for installing toolchain packages
@@ -65,16 +65,15 @@ jobs:
     name: "docker_image_build: ${{ inputs.image_tag }}"
     if: ${{ inputs.is_enabled }}
     runs-on: ${{ inputs.runner_selection }}
-#HACK Switch to default dind image used by ARC Runner
-#    container:
-#      image: ${{ inputs.container_image }}
-#      credentials:
-##        username: ${{ github.actor }}
-##        password: ${{ secrets.GH_TOKEN }}
-##        username: ${{ vars.NEXUS_CI_USER }}
-##        password: ${{ secrets.NEXUS_CI_PASSWORD }}
-#        username: ${{ inputs.container_username }}
-#        password: ${{ secrets.container_password }}
+    container:
+      image: ${{ inputs.container_image }}
+      credentials:
+#        username: ${{ github.actor }}
+#        password: ${{ secrets.GH_TOKEN }}
+#        username: ${{ vars.NEXUS_CI_USER }}
+#        password: ${{ secrets.NEXUS_CI_PASSWORD }}
+        username: ${{ inputs.container_username }}
+        password: ${{ secrets.container_password }}
 
     steps:
       - name: Checkout Source
