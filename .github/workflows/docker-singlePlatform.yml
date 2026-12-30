@@ -90,7 +90,7 @@ jobs:
       - name: Login to Docker Registry
         env:
           CONTAINER_PASSWORD: "${{ secrets.container_password }}"
-        if: "${{ env.CONTAINER_PASSWORD }}"
+        if: "${{ env.CONTAINER_PASSWORD != '' }}"
         uses: docker/login-action@v3
         with:
           registry: ${{ inputs.container_registry}}
@@ -120,7 +120,7 @@ jobs:
         env:
           GH_TOKEN: "${{ secrets.GH_TOKEN }}"
         with:
-          push: ${{ inputs.container_push }}
+          push: ${{ inputs.container_push && secrets.container_password != '' }}
           tags: ${{ inputs.image_tag }}
           # annotations: ${{ steps.meta.outputs.annotations }}
           context: ${{ inputs.docker_context }}
