@@ -89,8 +89,8 @@ jobs:
 
       - name: Login to Docker Registry
         env:
-          CONTAINER_PASSWORD: ${{ secrets.container_password }}
-        if: ${{ env.CONTAINER_PASSWORD }}
+          CONTAINER_PASSWORD: "${{ secrets.container_password }}"
+        if: "${{ env.CONTAINER_PASSWORD }}"
         uses: docker/login-action@v3
         with:
           registry: ${{ inputs.container_registry}}
@@ -99,8 +99,8 @@ jobs:
 
       - name: Install Certs, Keys, and Python Requirements File
         env: 
-          INSTALL_KEYRING: ${{ secrets.install_keyring }}
-          INSTALL_CA: ${{ secrets.install_ca }}
+          INSTALL_KEYRING: "${{ secrets.install_keyring }}"
+          INSTALL_CA: "${{ secrets.install_ca }}"
         run: |
           context_dir="."
           if [ -n "${{ inputs.docker_context }}" ]; then
@@ -118,7 +118,7 @@ jobs:
       - name: Build Docker image
         uses: docker/build-push-action@v6
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          GH_TOKEN: "${{ secrets.GH_TOKEN }}"
         with:
           push: ${{ inputs.container_push }}
           tags: ${{ inputs.image_tag }}
